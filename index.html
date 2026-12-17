@@ -115,17 +115,37 @@ img.style.display='block';
 reader.readAsDataURL(file);
 }
 function saveCharacter(){
-const name=document.getElementById('characterName').value.trim();
-const description=document.getElementById('characterDescription').value.trim();
-if(!name){document.getElementById('message').textContent='Escribe el nombre del personaje.';return;}
-const list=document.getElementById('characterList');
-const item=document.createElement('p');
-item.textContent=name+(description?' — '+description:'');
-list.appendChild(item);
-document.getElementById('characterName').value='';
-document.getElementById('characterDescription').value='';
-document.getElementById('message').textContent='Personaje guardado en esta sesión.';
+  const name=document.getElementById('characterName').value.trim();
+  const description=document.getElementById('characterDescription').value.trim();
+
+  if(!name){
+    document.getElementById('message').textContent='Escribe el nombre del personaje.';
+    return;
+  }
+
+  const characters=JSON.parse(localStorage.getItem('bonillaCharacters')||'[]');
+  characters.push({name,description});
+  localStorage.setItem('bonillaCharacters',JSON.stringify(characters));
+
+  document.getElementById('characterName').value='';
+  document.getElementById('characterDescription').value='';
+  loadCharacters();
+  document.getElementById('message').textContent='Personaje guardado correctamente.';
 }
+
+function loadCharacters(){
+  const characters=JSON.parse(localStorage.getItem('bonillaCharacters')||'[]');
+  const list=document.getElementById('characterList');
+  list.innerHTML='';
+
+  characters.forEach(character=>{
+    const item=document.createElement('p');
+    item.textContent=character.name+(character.description?' — '+character.description:'');
+    list.appendChild(item);
+  });
+}
+
+loadCharacters();
 </script>
 </body>
 </html>
