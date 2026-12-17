@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BONILLA AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111a;color:#f5f5f7;font-family:Arial,sans-serif}
+header{padding:25px 7%;background:#171925;border-bottom:1px solid #303348}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#c5a4ff}
+header p{color:#aaa;margin-bottom:0}
+main{max-width:1000px;margin:35px auto;padding:20px}
+h1{font-size:30px}
+.subtitle{color:#aaa}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tabs button{background:#25283a;color:white;border:1px solid #44475b;padding:13px 19px;border-radius:9px;cursor:pointer}
+.tabs button.active{background:#7652bd;border-color:#7652bd}
+.panel{background:#191c2a;border:1px solid #303348;border-radius:15px;padding:25px;margin-bottom:20px}
+label{display:block;margin:18px 0 8px;color:#ddd}
+textarea,input{width:100%;padding:14px;border-radius:9px;border:1px solid #44475b;background:#10121c;color:white;font-size:15px}
+textarea{min-height:125px;resize:vertical}
+input[type=file]{padding:10px}
+.action{background:#8059c9;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:16px;cursor:pointer;margin-top:18px}
+.action:hover{background:#9872df}
+.preview{max-width:100%;max-height:300px;display:none;margin-top:15px;border-radius:10px}
+.note{color:#aaa;font-size:13px;line-height:1.5}
+#message{margin-top:18px;color:#d4b9ff}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BONILLA AI STUDIO</div>
+<p>Tu imaginación. Tu estudio. Tus historias.</p>
+</header>
+
+<main>
+<h1>Crea algo extraordinario</h1>
+<p class="subtitle">Bienvenido a tu propio estudio de creación con inteligencia artificial.</p>
+
+<div class="tabs">
+<button class="active" onclick="showTab('image',this)">Imágenes</button>
+<button onclick="showTab('video',this)">Videos</button>
+<button onclick="showTab('characters',this)">Personajes</button>
+<button onclick="showTab('story',this)">Guiones</button>
+</div>
+
+<section class="panel" id="image">
+<h2>Crear imágenes</h2>
+<p class="subtitle">Describe la imagen que quieres imaginar.</p>
+<label>Describe tu imagen</label>
+<textarea id="imagePrompt" placeholder="Ejemplo: Una película cinematográfica, un hombre frente a una misteriosa casa antigua..."></textarea>
+<label>Subir una fotografía de referencia</label>
+<input type="file" accept="image/*" onchange="previewImage(event)">
+<img id="preview" class="preview" alt="Vista previa">
+<button class="action" onclick="prepare('imagePrompt')">Crear imagen</button>
+</section>
+
+<section class="panel" id="video" hidden>
+<h2>Crear videos</h2>
+<label>Describe la escena que quieres crear</label>
+<textarea id="videoPrompt" placeholder="Describe los personajes, el lugar, los movimientos de cámara y lo que sucede..."></textarea>
+<button class="action" onclick="prepare('videoPrompt')">Crear video</button>
+</section>
+
+<section class="panel" id="characters" hidden>
+<h2>Crear personajes</h2>
+<label>Nombre del personaje</label>
+<input id="characterName" placeholder="Nombre">
+<label>Descripción física y personalidad</label>
+<textarea id="characterDescription" placeholder="Describe su rostro, cabello, ropa y personalidad..."></textarea>
+<button class="action" onclick="saveCharacter()">Guardar personaje</button>
+<div id="characterList"></div>
+</section>
+
+<section class="panel" id="story" hidden>
+<h2>Crear guiones</h2>
+<label>Idea de tu historia</label>
+<textarea id="storyPrompt" placeholder="Describe la historia, sus personajes y el misterio que quieres contar..."></textarea>
+<button class="action" onclick="prepare('storyPrompt')">Preparar guion</button>
+</section>
+
+<div class="panel">
+<h3>Estado del estudio</h3>
+<p class="note">Primera versión de BONILLA AI STUDIO. La interfaz ya está preparada; todavía falta conectar los motores de inteligencia artificial para generar imágenes y videos.</p>
+<div id="message">Tu estudio está listo para comenzar.</div>
+</div>
+</main>
+
+<footer>BONILLA AI STUDIO © 2026</footer>
+
+<script>
+function showTab(id,button){
+document.querySelectorAll('main > section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+function prepare(id){
+const value=document.getElementById(id).value.trim();
+document.getElementById('message').textContent=value
+?'Tu idea está escrita. El motor de inteligencia artificial todavía está pendiente de conexión.'
+:'Primero escribe tu idea.';
+}
+function previewImage(event){
+const file=event.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=e=>{
+const img=document.getElementById('preview');
+img.src=e.target.result;
+img.style.display='block';
+};
+reader.readAsDataURL(file);
+}
+function saveCharacter(){
+const name=document.getElementById('characterName').value.trim();
+const description=document.getElementById('characterDescription').value.trim();
+if(!name){document.getElementById('message').textContent='Escribe el nombre del personaje.';return;}
+const list=document.getElementById('characterList');
+const item=document.createElement('p');
+item.textContent=name+(description?' — '+description:'');
+list.appendChild(item);
+document.getElementById('characterName').value='';
+document.getElementById('characterDescription').value='';
+document.getElementById('message').textContent='Personaje guardado en esta sesión.';
+}
+</script>
+</body>
+</html>
