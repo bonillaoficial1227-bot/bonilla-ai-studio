@@ -52,7 +52,7 @@ footer{text-align:center;color:#777;padding:30px}
 <label>Describe tu imagen</label>
 <textarea id="imagePrompt" placeholder="Ejemplo: Una película cinematográfica, un hombre frente a una misteriosa casa antigua..."></textarea>
 <label>Subir una fotografía de referencia</label>
-<input type="file" accept="image/*" onchange="previewImage(event)">
+<input type="file" id="characterPhoto" accept="image/*" onchange="previewImage(event)">
 <img id="preview" class="preview" alt="Vista previa">
 <button class="action" onclick="prepare('imagePrompt')">Crear imagen</button>
 </section>
@@ -114,7 +114,7 @@ img.style.display='block';
 };
 reader.readAsDataURL(file);
 }
-function saveCharacter(){
+async function saveCharacter(){
   const name=document.getElementById('characterName').value.trim();
   const description=document.getElementById('characterDescription').value.trim();
 
@@ -124,7 +124,13 @@ function saveCharacter(){
   }
 
   const characters=JSON.parse(localStorage.getItem('bonillaCharacters')||'[]');
-  characters.push({name,description});
+  const photoFile=document.getElementById('characterPhoto').files[0];
+ const photoData=photoFile?await new Promise(resolve=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(photoFile);
+}):'';
+characters.push({name,description,photo:photoData});
   localStorage.setItem('bonillaCharacters',JSON.stringify(characters));
 
   document.getElementById('characterName').value='';
@@ -140,7 +146,13 @@ function loadCharacters(){
 
   characters.forEach(character=>{
     const item=document.createElement('p');
-    item.textContent=character.name+(character.description?' — '+character.description:'');
+    if(character.photo){
+const img=document.createElement('img');
+img.src=character.photo;
+img.style.width='80px';
+item.appendChild(img);
+}
+   item.appendChild(document.createTextNode(character.name+(character.description?' — '+character.description:'')));
     list.appendChild(item);
   });
 }
