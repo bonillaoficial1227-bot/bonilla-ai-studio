@@ -1,163 +1,71 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BONILLA AI STUDIO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10111a;color:#f5f5f7;font-family:Arial,sans-serif}
-header{padding:25px 7%;background:#171925;border-bottom:1px solid #303348}
-.logo{font-size:25px;font-weight:bold;letter-spacing:2px;color:#c5a4ff}
-header p{color:#aaa;margin-bottom:0}
-main{max-width:1000px;margin:35px auto;padding:20px}
-h1{font-size:30px}
-.subtitle{color:#aaa}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
-.tabs button{background:#25283a;color:white;border:1px solid #44475b;padding:13px 19px;border-radius:9px;cursor:pointer}
-.tabs button.active{background:#7652bd;border-color:#7652bd}
-.panel{background:#191c2a;border:1px solid #303348;border-radius:15px;padding:25px;margin-bottom:20px}
-label{display:block;margin:18px 0 8px;color:#ddd}
-textarea,input{width:100%;padding:14px;border-radius:9px;border:1px solid #44475b;background:#10121c;color:white;font-size:15px}
-textarea{min-height:125px;resize:vertical}
-input[type=file]{padding:10px}
-.action{background:#8059c9;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:16px;cursor:pointer;margin-top:18px}
-.action:hover{background:#9872df}
-.preview{max-width:100%;max-height:300px;display:none;margin-top:15px;border-radius:10px}
-.note{color:#aaa;font-size:13px;line-height:1.5}
-#message{margin-top:18px;color:#d4b9ff}
-footer{text-align:center;color:#777;padding:30px}
-</style>
-</head>
+:root{--bg:#0c0d15;--panel:#171a28;--panel2:#202438;--line:#30364e;--text:#f5f5fa;--muted:#a8aec2;--purple:#9167e8;--purple2:#b69aff;--green:#62d6a2;--red:#ff8585}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#282044 0,transparent 34%),var(--bg);color:var(--text);font:15px Arial,sans-serif}button,input,textarea,select{font:inherit}header{padding:22px clamp(16px,5vw,64px);background:#121421eF;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{font-size:22px;font-weight:800;letter-spacing:2px;color:var(--purple2)}header p{margin:6px 0 0;color:var(--muted)}main{max-width:1180px;margin:28px auto;padding:0 18px 35px}.hero{padding:12px 0 8px}.hero h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}.muted,.help{color:var(--muted);line-height:1.55}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button,.secondary,.danger{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 15px;cursor:pointer}.tabs button.active,.primary{background:var(--purple);border-color:var(--purple);color:white}.primary{border:0;border-radius:10px;padding:12px 17px;cursor:pointer;font-weight:700}.secondary:hover,.tabs button:hover{border-color:var(--purple2)}.danger{color:#ffb0b0}.panel{background:linear-gradient(145deg,#191d2c,#141725);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,25px);margin-bottom:17px;box-shadow:0 10px 30px #0002}.panel h2,.panel h3{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.field{margin:15px 0}.field label{display:block;margin:0 0 8px;color:#e0e2ec;font-weight:600}input:not([type=file]),textarea,select{width:100%;background:#0e111d;color:var(--text);border:1px solid #3b425c;border-radius:9px;padding:12px}textarea{min-height:110px;resize:vertical}input[type=file]{max-width:100%;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.preview{display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px}.hidden{display:none!important}.notice{border:1px solid #6b55a5;background:#241d38;padding:13px;border-radius:10px;color:#e0d2ff;line-height:1.5}.status{color:var(--green);margin-top:12px;min-height:20px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.item{background:#111522;border:1px solid var(--line);border-radius:12px;padding:13px;overflow-wrap:anywhere}.item img{width:100%;max-height:170px;object-fit:cover;border-radius:8px;margin-bottom:9px}.item h3{margin:4px 0 8px}.item p{white-space:pre-wrap;color:var(--muted);line-height:1.45}.small{font-size:12px;color:var(--muted)}.empty{color:var(--muted);padding:12px 0}footer{text-align:center;color:#777;padding:24px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted)}@media(max-width:560px){header{position:static}.tabs button{flex:1 1 40%}.actions>*{flex:1 1 auto}}
+</style></head>
 <body>
-<header>
-<div class="logo">BONILLA AI STUDIO</div>
-<p>Tu imaginación. Tu estudio. Tus historias.</p>
-</header>
-
+<header><div class="brand">BONILLA AI STUDIO</div><p>Tu imaginación. Tu estudio. Tus historias.</p></header>
 <main>
-<h1>Crea algo extraordinario</h1>
-<p class="subtitle">Bienvenido a tu propio estudio de creación con inteligencia artificial.</p>
-
-<div class="tabs">
-<button class="active" onclick="showTab('image',this)">Imágenes</button>
-<button onclick="showTab('video',this)">Videos</button>
-<button onclick="showTab('characters',this)">Personajes</button>
-<button onclick="showTab('story',this)">Guiones</button>
-</div>
-
-<section class="panel" id="image">
-<h2>Crear imágenes</h2>
-<p class="subtitle">Describe la imagen que quieres imaginar.</p>
-<label>Describe tu imagen</label>
-<textarea id="imagePrompt" placeholder="Ejemplo: Una película cinematográfica, un hombre frente a una misteriosa casa antigua..."></textarea>
-<label>Subir una fotografía de referencia</label>
-<input type="file" id="characterPhoto" accept="image/*" onchange="previewImage(event)">
-<img id="preview" class="preview" alt="Vista previa">
-<button class="action" onclick="prepare('imagePrompt')">Crear imagen</button>
+<section class="hero"><h1>Crea algo extraordinario</h1><p class="muted">Tu espacio para desarrollar imágenes, personajes, historias y proyectos audiovisuales.</p></section>
+<nav class="tabs" aria-label="Secciones">
+<button class="active" data-tab="home">Inicio</button><button data-tab="projects">Proyectos</button><button data-tab="images">Imágenes</button><button data-tab="videos">Videos</button><button data-tab="characters">Personajes</button><button data-tab="scripts">Guiones</button><button data-tab="library">Biblioteca</button><button data-tab="history">Historial</button>
+</nav>
+<section id="home" class="tab-panel">
+<div class="panel"><div class="topline"><div><h2>Bienvenido a tu estudio</h2><p class="muted">Organiza tus ideas y construye tus películas y series desde un solo lugar.</p></div><span class="pill">Versión de trabajo 1.0</span></div><div class="notice"><strong>Importante:</strong> esta versión ya permite crear y guardar proyectos, personajes, guiones y referencias de imagen en este navegador. La generación automática real de imágenes y videos necesita conectar un motor de IA externo; esos botones no simulan que ya generan.</div></div>
+<div class="grid"><div class="panel"><h3 id="countProjects">0 proyectos</h3><p class="muted">Tus películas y series.</p></div><div class="panel"><h3 id="countCharacters">0 personajes</h3><p class="muted">Tu elenco guardado.</p></div><div class="panel"><h3 id="countScripts">0 guiones</h3><p class="muted">Tus historias y episodios.</p></div><div class="panel"><h3 id="countAssets">0 archivos</h3><p class="muted">Elementos en tu biblioteca.</p></div></div>
+<div class="panel"><h3>Comenzar un proyecto</h3><p class="muted">Crea primero un proyecto para reunir sus personajes, guiones y recursos.</p><button class="primary" onclick="go('projects')">Crear proyecto</button></div>
 </section>
-
-<section class="panel" id="video" hidden>
-<h2>Crear videos</h2>
-<label>Describe la escena que quieres crear</label>
-<textarea id="videoPrompt" placeholder="Describe los personajes, el lugar, los movimientos de cámara y lo que sucede..."></textarea>
-<button class="action" onclick="prepare('videoPrompt')">Crear video</button>
-</section>
-
-<section class="panel" id="characters" hidden>
-<h2>Crear personajes</h2>
-<label>Nombre del personaje</label>
-<input id="characterName" placeholder="Nombre">
-<label>Descripción física y personalidad</label>
-<textarea id="characterDescription" placeholder="Describe su rostro, cabello, ropa y personalidad..."></textarea>
-<button class="action" onclick="saveCharacter()">Guardar personaje</button>
-<div id="characterList"></div>
-</section>
-
-<section class="panel" id="story" hidden>
-<h2>Crear guiones</h2>
-<label>Idea de tu historia</label>
-<textarea id="storyPrompt" placeholder="Describe la historia, sus personajes y el misterio que quieres contar..."></textarea>
-<button class="action" onclick="prepare('storyPrompt')">Preparar guion</button>
-</section>
-
-<div class="panel">
-<h3>Estado del estudio</h3>
-<p class="note">Primera versión de BONILLA AI STUDIO. La interfaz ya está preparada; todavía falta conectar los motores de inteligencia artificial para generar imágenes y videos.</p>
-<div id="message">Tu estudio está listo para comenzar.</div>
-</div>
-</main>
-
-<footer>BONILLA AI STUDIO © 2026</footer>
-
+<section id="projects" class="tab-panel hidden"><div class="panel"><h2>Proyectos</h2><p class="muted">Crea una película, una serie o una idea y guarda su información.</p><div class="field"><label for="projectName">Nombre del proyecto</label><input id="projectName" placeholder="Ejemplo: Frecuencia del destino"></div><div class="grid"><div class="field"><label for="projectType">Tipo</label><select id="projectType"><option>Película</option><option>Serie</option><option>Cortometraje</option><option>Otro</option></select></div><div class="field"><label for="projectGenre">Género</label><input id="projectGenre" placeholder="Misterio, aventura, drama..."></div></div><div class="field"><label for="projectDesc">Descripción</label><textarea id="projectDesc" placeholder="¿De qué trata este proyecto?"></textarea></div><button class="primary" onclick="saveProject()">Guardar proyecto</button><div id="projectStatus" class="status"></div></div><div class="panel"><h3>Mis proyectos</h3><div id="projectList" class="cards"></div></div></section>
+<section id="images" class="tab-panel hidden"><div class="panel"><h2>Estudio de imágenes</h2><p class="muted">Prepara una descripción y guarda imágenes de referencia o resultados que ya tengas.</p><div class="field"><label for="imagePrompt">Descripción de la imagen</label><textarea id="imagePrompt" placeholder="Ejemplo: una escena cinematográfica frente a una casa antigua bajo la lluvia..."></textarea></div><div class="field"><label for="imageFile">Subir imagen de referencia</label><input id="imageFile" type="file" accept="image/*"><img id="imagePreview" class="preview hidden" alt="Vista previa de imagen"></div><div class="actions"><button class="primary" onclick="saveImageAsset()">Guardar en biblioteca</button><button class="secondary" onclick="clearImageForm()">Limpiar</button></div><p class="help">La app guarda la imagen seleccionada y su descripción. La creación de una imagen nueva con IA se habilitará al conectar el motor.</p><div class="notice">Motor de generación: pendiente de conexión. No se enviará tu fotografía a ningún servicio externo desde esta versión.</div><div id="imageStatus" class="status"></div></div></section>
+<section id="videos" class="tab-panel hidden"><div class="panel"><h2>Planificador de videos</h2><p class="muted">Prepara cada escena para producirla más adelante con un motor de video.</p><div class="field"><label for="videoTitle">Nombre de la escena</label><input id="videoTitle" placeholder="Escena 1: La señal"></div><div class="field"><label for="videoPrompt">Descripción de la escena</label><textarea id="videoPrompt" placeholder="Personajes, acción, lugar, diálogo, iluminación y ambiente..."></textarea></div><div class="grid"><div class="field"><label for="videoDuration">Duración aproximada</label><select id="videoDuration"><option>5 segundos</option><option>10 segundos</option><option>15 segundos</option><option>30 segundos</option><option>1 minuto</option></select></div><div class="field"><label for="videoFormat">Formato</label><select id="videoFormat"><option>Horizontal 16:9</option><option>Vertical 9:16</option><option>Cuadrado 1:1</option></select></div></div><button class="primary" onclick="saveVideoPlan()">Guardar planificación</button><p class="help">Esto guarda la planificación, no genera un archivo de video. El motor de video se conectará más adelante.</p><div id="videoStatus" class="status"></div></div><div class="panel"><h3>Escenas preparadas</h3><div id="videoList" class="cards"></div></div></section>
+<section id="characters" class="tab-panel hidden"><div class="panel"><h2>Personajes</h2><p class="muted">Guarda la ficha y la fotografía de referencia de cada personaje.</p><div class="field"><label for="characterName">Nombre del personaje</label><input id="characterName" placeholder="Nombre"></div><div class="field"><label for="characterDescription">Apariencia y personalidad</label><textarea id="characterDescription" placeholder="Rostro, cabello, edad adulta, ropa, personalidad y detalles que deben mantenerse..."></textarea></div><div class="field"><label for="characterFile">Fotografía de referencia (opcional)</label><input id="characterFile" type="file" accept="image/*"><img id="characterPreview" class="preview hidden" alt="Vista previa del personaje"></div><div class="actions"><button class="primary" onclick="saveCharacter()">Guardar personaje</button><button class="secondary" onclick="clearCharacterForm()">Limpiar</button></div><div id="characterStatus" class="status"></div></div><div class="panel"><h3>Mi elenco</h3><div id="characterList" class="cards"></div></div></section>
+<section id="scripts" class="tab-panel hidden"><div class="panel"><h2>Guiones e historias</h2><p class="muted">Escribe y guarda ideas, episodios y escenas.</p><div class="field"><label for="scriptTitle">Título</label><input id="scriptTitle" placeholder="Ejemplo: Episodio 1 - La primera señal"></div><div class="grid"><div class="field"><label for="scriptKind">Tipo de texto</label><select id="scriptKind"><option>Idea</option><option>Sinopsis</option><option>Episodio</option><option>Escena</option><option>Guion completo</option></select></div><div class="field"><label for="scriptProject">Proyecto relacionado</label><select id="scriptProject"><option value="">Sin proyecto asignado</option></select></div></div><div class="field"><label for="scriptBody">Contenido</label><textarea id="scriptBody" style="min-height:220px" placeholder="Escribe aquí tu historia, narración, escenas y diálogos..."></textarea></div><div class="actions"><button class="primary" onclick="saveScript()">Guardar guion</button><button class="secondary" onclick="clearScriptForm()">Limpiar</button></div><div id="scriptStatus" class="status"></div></div><div class="panel"><h3>Mis guiones</h3><div id="scriptList" class="cards"></div></div></section>
+<section id="library" class="tab-panel hidden"><div class="panel"><h2>Biblioteca</h2><p class="muted">Tus imágenes y recursos guardados aparecen aquí.</p><div id="libraryList" class="cards"></div></div></section>
+<section id="history" class="tab-panel hidden"><div class="panel"><h2>Historial</h2><p class="muted">Actividad reciente dentro de este estudio.</p><div id="historyList"></div><div class="actions"><button class="danger" onclick="clearHistory()">Borrar historial</button></div></div><div class="panel"><h3>Respaldo de tus datos</h3><p class="help">Puedes descargar un respaldo de tus proyectos, personajes, guiones, escenas e imágenes guardadas.</p><button class="primary" onclick="exportBackup()">Descargar respaldo JSON</button><div class="field"><label for="backupFile">Restaurar respaldo JSON</label><input id="backupFile" type="file" accept=".json,application/json"></div><button class="secondary" onclick="importBackup()">Importar respaldo</button><div id="backupStatus" class="status"></div></div></section>
+</main><footer>BONILLA AI STUDIO · Tus ideas, organizadas en un solo lugar.</footer>
 <script>
-function showTab(id,button){
-document.querySelectorAll('main > section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
-document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
+const KEY='bonillaStudioDataV1';
+const fresh=()=>({projects:[],characters:[],scripts:[],videos:[],assets:[],history:[]});
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
+let db=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));renderAll();return true}catch(e){alert('No se pudo guardar. Es posible que el almacenamiento del navegador esté lleno. Prueba con una imagen más pequeña.');return false}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function log(action,detail){db.history.unshift({id:id(),action,detail,date:new Date().toLocaleString('es-CA')});db.history=db.history.slice(0,100)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(tab){document.querySelectorAll('.tab-panel').forEach(x=>x.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function setStatus(id,msg){document.getElementById(id).textContent=msg}
+function readFile(file){return new Promise((resolve,reject)=>{if(!file){resolve('');return}if(!file.type.startsWith('image/')){reject(new Error('Selecciona un archivo de imagen.'));return}if(file.size>3*1024*1024){reject(new Error('La imagen supera 3 MB. Elige una imagen más pequeña para evitar llenar el almacenamiento.'));return}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('No se pudo leer la imagen.'));r.readAsDataURL(file)})}
+function preview(inputId,imgId){const file=document.getElementById(inputId).files[0],img=document.getElementById(imgId);if(!file){img.src='';img.classList.add('hidden');return}if(!file.type.startsWith('image/')){alert('Selecciona una imagen válida.');document.getElementById(inputId).value='';return}if(file.size>3*1024*1024){alert('La imagen supera 3 MB. Elige una imagen de menos de 3 MB.');document.getElementById(inputId).value='';return}const r=new FileReader();r.onload=()=>{img.src=r.result;img.classList.remove('hidden')};r.readAsDataURL(file)}
+document.getElementById('imageFile').addEventListener('change',()=>preview('imageFile','imagePreview'));
+document.getElementById('characterFile').addEventListener('change',()=>preview('characterFile','characterPreview'));
+function card(title,desc,meta='',photo='',buttons=''){return `<article class="item">${photo?`<img src="${photo}" alt="">`:''}<h3>${esc(title)}</h3><p>${esc(desc||'Sin descripción')}</p><div class="small">${esc(meta)}</div>${buttons}</article>`}
+function delButton(type,key){return `<div class="actions"><button class="danger" onclick="removeItem('${type}','${key}')">Eliminar</button></div>`}
+function removeItem(type,key){if(!confirm('¿Quieres eliminar este elemento?'))return;db[type]=db[type].filter(x=>x.id!==key);log('Elemento eliminado',type);persist()}
+function saveProject(){const name=document.getElementById('projectName').value.trim();if(!name){setStatus('projectStatus','Escribe el nombre del proyecto.');return}db.projects.push({id:id(),name,type:document.getElementById('projectType').value,genre:document.getElementById('projectGenre').value.trim(),desc:document.getElementById('projectDesc').value.trim(),date:new Date().toLocaleDateString('es-CA')});log('Proyecto creado',name);if(persist()){['projectName','projectGenre','projectDesc'].forEach(x=>document.getElementById(x).value='');setStatus('projectStatus','Proyecto guardado correctamente.')}}
+async function saveCharacter(){const name=document.getElementById('characterName').value.trim();if(!name){setStatus('characterStatus','Escribe el nombre del personaje.');return}try{const photo=await readFile(document.getElementById('characterFile').files[0]);db.characters.push({id:id(),name,desc:document.getElementById('characterDescription').value.trim(),photo,date:new Date().toLocaleDateString('es-CA')});log('Personaje guardado',name);if(persist()){clearCharacterForm();setStatus('characterStatus','Personaje guardado correctamente.')}}catch(e){setStatus('characterStatus',e.message)}}
+function clearCharacterForm(){document.getElementById('characterName').value='';document.getElementById('characterDescription').value='';document.getElementById('characterFile').value='';document.getElementById('characterPreview').classList.add('hidden');document.getElementById('characterPreview').src=''}
+async function saveImageAsset(){const prompt=document.getElementById('imagePrompt').value.trim();const file=document.getElementById('imageFile').files[0];if(!prompt&&!file){setStatus('imageStatus','Escribe una descripción o selecciona una imagen.');return}try{const photo=await readFile(file);db.assets.push({id:id(),title:prompt.slice(0,55)||file.name,desc:prompt,photo,date:new Date().toLocaleDateString('es-CA'),kind:'Imagen de referencia'});log('Imagen/referencia guardada',prompt.slice(0,60)||file.name);if(persist()){clearImageForm();setStatus('imageStatus','Guardado en tu biblioteca.')}}catch(e){setStatus('imageStatus',e.message)}}
+function clearImageForm(){document.getElementById('imagePrompt').value='';document.getElementById('imageFile').value='';document.getElementById('imagePreview').src='';document.getElementById('imagePreview').classList.add('hidden')}
+function saveVideoPlan(){const title=document.getElementById('videoTitle').value.trim(),desc=document.getElementById('videoPrompt').value.trim();if(!title||!desc){setStatus('videoStatus','Escribe el nombre y la descripción de la escena.');return}db.videos.push({id:id(),title,desc,duration:document.getElementById('videoDuration').value,format:document.getElementById('videoFormat').value,date:new Date().toLocaleDateString('es-CA')});log('Escena planificada',title);if(persist()){document.getElementById('videoTitle').value='';document.getElementById('videoPrompt').value='';setStatus('videoStatus','Planificación guardada. Todavía no es un video generado.')}}
+function saveScript(){const title=document.getElementById('scriptTitle').value.trim(),body=document.getElementById('scriptBody').value.trim();if(!title||!body){setStatus('scriptStatus','Escribe un título y el contenido del guion.');return}db.scripts.push({id:id(),title,body,kind:document.getElementById('scriptKind').value,project:document.getElementById('scriptProject').value,date:new Date().toLocaleDateString('es-CA')});log('Guion guardado',title);if(persist()){clearScriptForm();setStatus('scriptStatus','Guion guardado correctamente.')}}
+function clearScriptForm(){document.getElementById('scriptTitle').value='';document.getElementById('scriptBody').value='';document.getElementById('scriptProject').value=''}
+function downloadText(name,text,mime='text/plain'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:mime}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportText(type,key){const x=db[type].find(v=>v.id===key);if(!x)return;const text=type==='scripts'?`${x.title}\n${x.kind}\n\n${x.body}`:`${x.title||x.name}\n\n${x.desc||''}`;downloadText((x.title||x.name||'bonilla').replace(/[^a-z0-9-_]/gi,'_')+'.txt',text)}
+function renderAll(){document.getElementById('countProjects').textContent=db.projects.length+' proyectos';document.getElementById('countCharacters').textContent=db.characters.length+' personajes';document.getElementById('countScripts').textContent=db.scripts.length+' guiones';document.getElementById('countAssets').textContent=db.assets.length+' archivos';
+document.getElementById('projectList').innerHTML=db.projects.map(x=>card(x.name,x.desc,`${x.type} · ${x.genre||'Sin género'} · ${x.date}`,'',delButton('projects',x.id))).join('')||'<p class="empty">Todavía no tienes proyectos.</p>';
+document.getElementById('characterList').innerHTML=db.characters.map(x=>card(x.name,x.desc,x.date,x.photo,delButton('characters',x.id))).join('')||'<p class="empty">Todavía no tienes personajes.</p>';
+document.getElementById('videoList').innerHTML=db.videos.map(x=>card(x.title,x.desc,`${x.duration} · ${x.format} · Planificación`, '',delButton('videos',x.id))).join('')||'<p class="empty">Todavía no has preparado escenas.</p>';
+document.getElementById('scriptList').innerHTML=db.scripts.map(x=>card(x.title,x.body,`${x.kind} · ${x.date}`, '',`<div class="actions"><button class="secondary" onclick="exportText('scripts','${x.id}')">Descargar texto</button>${delButton('scripts',x.id)}</div>`)).join('')||'<p class="empty">Todavía no tienes guiones guardados.</p>';
+document.getElementById('libraryList').innerHTML=db.assets.map(x=>card(x.title,x.desc,`${x.kind} · ${x.date}`,x.photo,delButton('assets',x.id))).join('')||'<p class="empty">Tu biblioteca está vacía. Guarda una imagen de referencia desde Imágenes.</p>';
+document.getElementById('historyList').innerHTML=db.history.map(x=>`<div class="item" style="margin:8px 0"><strong>${esc(x.action)}</strong><p>${esc(x.detail)}</p><span class="small">${esc(x.date)}</span></div>`).join('')||'<p class="empty">Todavía no hay actividad.</p>';
+const sel=document.getElementById('scriptProject'),current=sel.value;sel.innerHTML='<option value="">Sin proyecto asignado</option>'+db.projects.map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join('');if([...sel.options].some(o=>o.value===current))sel.value=current;
 }
-function prepare(id){
-const value=document.getElementById(id).value.trim();
-document.getElementById('message').textContent=value
-?'Tu idea está escrita. El motor de inteligencia artificial todavía está pendiente de conexión.'
-:'Primero escribe tu idea.';
-}
-function previewImage(event){
-const file=event.target.files[0];
-if(!file)return;
-const reader=new FileReader();
-reader.onload=e=>{
-const img=document.getElementById('preview');
-img.src=e.target.result;
-img.style.display='block';
-};
-reader.readAsDataURL(file);
-}
-async function saveCharacter(){
-  const name=document.getElementById('characterName').value.trim();
-  const description=document.getElementById('characterDescription').value.trim();
-
-  if(!name){
-    document.getElementById('message').textContent='Escribe el nombre del personaje.';
-    return;
-  }
-
-  const characters=JSON.parse(localStorage.getItem('bonillaCharacters')||'[]');
-  const photoFile=document.getElementById('characterPhoto').files[0];
- const photoData=photoFile?await new Promise(resolve=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.readAsDataURL(photoFile);
-}):'';
-characters.push({name,description,photo:photoData});
-  localStorage.setItem('bonillaCharacters',JSON.stringify(characters));
-
-  document.getElementById('characterName').value='';
-  document.getElementById('characterDescription').value='';
-  loadCharacters();
-  document.getElementById('message').textContent='Personaje guardado correctamente.';
-}
-
-function loadCharacters(){
-  const characters=JSON.parse(localStorage.getItem('bonillaCharacters')||'[]');
-  const list=document.getElementById('characterList');
-  list.innerHTML='';
-
-  characters.forEach(character=>{
-    const item=document.createElement('p');
-    if(character.photo){
-const img=document.createElement('img');
-img.src=character.photo;
-img.style.width='80px';
-item.appendChild(img);
-}
-   item.appendChild(document.createTextNode(character.name+(character.description?' — '+character.description:'')));
-    list.appendChild(item);
-  });
-}
-
-loadCharacters();
-</script>
-</body>
-</html>
+function clearHistory(){if(!confirm('¿Borrar todo el historial?'))return;db.history=[];persist()}
+function exportBackup(){downloadText('bonilla-ai-studio-respaldo.json',JSON.stringify(db,null,2),'application/json')}
+async function importBackup(){const f=document.getElementById('backupFile').files[0];if(!f){setStatus('backupStatus','Selecciona un archivo JSON.');return}try{const incoming=JSON.parse(await f.text());for(const k of Object.keys(fresh()))if(!Array.isArray(incoming[k]))throw new Error('El archivo no parece ser un respaldo válido.');if(!confirm('Importar reemplazará los datos actuales de este navegador. ¿Continuar?'))return;db=incoming;if(persist())setStatus('backupStatus','Respaldo importado correctamente.')}catch(e){setStatus('backupStatus',e.message||'No se pudo leer el respaldo.')}}
+renderAll();
+</script></body></html>
